@@ -1,0 +1,45 @@
+{
+  "name": "cr-convert",
+  "version": "0.5.0",
+  "type": "module",
+  "description": "Convert an Eressea computer report (CR) into a queryable form: JSON or SQLite.",
+  "license": "ISC",
+  "bin": {
+    "cr-convert": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "skills",
+    "scripts",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "eressea",
+    "computer-report",
+    "cr",
+    "sqlite",
+    "json"
+  ],
+  "engines": {
+    "node": ">=23.6"
+  },
+  "scripts": {
+    "cr-convert": "node src/cli.ts",
+    "build": "tsc -p tsconfig.build.json && chmod +x dist/cli.js",
+    "test": "node --test test/",
+    "typecheck": "tsc --noEmit",
+    "check": "biome check .",
+    "prepublishOnly": "npm run build",
+    "prepare": "npm install --global=false --ignore-scripts --no-audit --no-fund && npm run build"
+  },
+  "dependencies": {
+    "commander": "^14.0.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "@tsconfig/strictest": "^2.0.9",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}

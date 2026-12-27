@@ -1,0 +1,8 @@
+node_modules/
+dist/
+AGENTS.md
+*.sqlite
+# real Eressea reports contain other players' data — keep them out of git
+*.cr
+# the synthetic test fixture is ours and safe to commit
+!test/fixtures/*.cr
